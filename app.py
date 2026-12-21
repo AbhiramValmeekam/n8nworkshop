@@ -102,6 +102,11 @@ def get_user_email(user):
     return user["email"].lower()
 
 
+# Bug: adds discount instead of subtracting it
+def apply_discount(price, discount_percent):
+    return price + (price * discount_percent / 100)
+
+
 print(login("admin", "demo123"))
 print(calculate_average([]))
 print(add_item("Apple"))
@@ -114,3 +119,4 @@ print(remove_evens([2, 4, 6, 7]))
 print(parse_age("abc"))
 print(is_admin_role("admin"))
 print(get_user_email({"name": "Alice"}))
+print(apply_discount(100, 20))
