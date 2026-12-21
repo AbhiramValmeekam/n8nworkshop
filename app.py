@@ -62,9 +62,15 @@ def get_last_item(items):
     return items[len(items)]
 
 
+# Unsafe eval usage
+def evaluate_expression(expr):
+    return eval(expr)
+
+
 print(login("admin", "demo123"))
 print(calculate_average([]))
 print(add_item("Apple"))
 print(add_item("Banana"))
 print(is_eligible(18))
 print(get_last_item([1, 2, 3]))
+print(evaluate_expression("2 + 2"))
