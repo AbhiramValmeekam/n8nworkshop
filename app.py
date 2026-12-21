@@ -76,6 +76,14 @@ def find_max(numbers):
     return max_num
 
 
+# Bug: modifying a list while iterating skips elements
+def remove_evens(numbers):
+    for n in numbers:
+        if n % 2 == 0:
+            numbers.remove(n)
+    return numbers
+
+
 print(login("admin", "demo123"))
 print(calculate_average([]))
 print(add_item("Apple"))
@@ -84,3 +92,4 @@ print(is_eligible(18))
 print(get_last_item([1, 2, 3]))
 print(evaluate_expression("2 + 2"))
 print(find_max([-5, -2, -10]))
+print(remove_evens([2, 4, 6, 7]))
