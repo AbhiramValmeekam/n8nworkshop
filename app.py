@@ -67,6 +67,15 @@ def evaluate_expression(expr):
     return eval(expr)
 
 
+# Logic bug: fails when all numbers are negative
+def find_max(numbers):
+    max_num = 0
+    for n in numbers:
+        if n > max_num:
+            max_num = n
+    return max_num
+
+
 print(login("admin", "demo123"))
 print(calculate_average([]))
 print(add_item("Apple"))
@@ -74,3 +83,4 @@ print(add_item("Banana"))
 print(is_eligible(18))
 print(get_last_item([1, 2, 3]))
 print(evaluate_expression("2 + 2"))
+print(find_max([-5, -2, -10]))
