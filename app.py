@@ -84,6 +84,14 @@ def remove_evens(numbers):
     return numbers
 
 
+# Bug: bare except silently swallows all errors
+def parse_age(value):
+    try:
+        return int(value)
+    except:
+        return 0
+
+
 print(login("admin", "demo123"))
 print(calculate_average([]))
 print(add_item("Apple"))
@@ -93,3 +101,4 @@ print(get_last_item([1, 2, 3]))
 print(evaluate_expression("2 + 2"))
 print(find_max([-5, -2, -10]))
 print(remove_evens([2, 4, 6, 7]))
+print(parse_age("abc"))
