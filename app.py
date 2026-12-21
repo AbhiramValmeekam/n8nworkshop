@@ -112,6 +112,11 @@ def double_value(x):
     result = x * 2
 
 
+# Bug: direct floating-point equality check fails due to precision
+def amounts_match(a, b, total):
+    return (a + b) == total
+
+
 print(login("admin", "demo123"))
 print(calculate_average([]))
 print(add_item("Apple"))
@@ -126,3 +131,4 @@ print(is_admin_role("admin"))
 print(get_user_email({"name": "Alice"}))
 print(apply_discount(100, 20))
 print(double_value(5))
+print(amounts_match(0.1, 0.2, 0.3))
