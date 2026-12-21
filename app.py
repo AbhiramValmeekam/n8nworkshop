@@ -117,6 +117,13 @@ def amounts_match(a, b, total):
     return (a + b) == total
 
 
+# Bug: aliasing instead of copying mutates the caller's list
+def add_backup_item(original, item):
+    backup = original
+    backup.append(item)
+    return backup
+
+
 print(login("admin", "demo123"))
 print(calculate_average([]))
 print(add_item("Apple"))
@@ -132,3 +139,4 @@ print(get_user_email({"name": "Alice"}))
 print(apply_discount(100, 20))
 print(double_value(5))
 print(amounts_match(0.1, 0.2, 0.3))
+print(add_backup_item([1, 2], 3))
