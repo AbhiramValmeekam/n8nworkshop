@@ -1,0 +1,64 @@
+
+import sqlite3
+
+# Hardcoded credentials
+ADMIN_USERNAME = "admin"
+ADMIN_PASSWORD = "demo123"
+
+def login(username, password):
+    if username == ADMIN_USERNAME and password == ADMIN_PASSWORD:
+        return "Login successful"
+    return "Invalid credentials"
+
+
+# SQL injection vulnerability
+def get_user(username):
+    conn = sqlite3.connect("users.db")
+    cursor = conn.cursor()
+
+    query = "SELECT * FROM users WHERE username = '" + username + "'"
+    cursor.execute(query)
+
+    return cursor.fetchall()
+
+
+# Division by zero
+def calculate_average(numbers):
+    return sum(numbers) / len(numbers)
+
+
+# Mutable default argument
+def add_item(item, items=[]):
+    items.append(item)
+    return items
+
+
+# Inefficient duplicate removal
+def remove_duplicates(numbers):
+    result = []
+
+    for number in numbers:
+        if number not in result:
+            result.append(number)
+
+    return result
+
+
+# Incorrect boundary condition
+def is_eligible(age):
+    if age > 18:
+        return True
+    return False
+
+
+# Missing exception handling
+def read_file(filename):
+    file = open(filename, "r")
+    return file.read()
+
+
+print(login("admin", "demo123"))
+print(calculate_average([]))
+print(add_item("Apple"))
+print(add_item("Banana"))
+print(is_eligible(18))
