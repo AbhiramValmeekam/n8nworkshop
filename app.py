@@ -107,6 +107,11 @@ def apply_discount(price, discount_percent):
     return price + (price * discount_percent / 100)
 
 
+# Bug: missing return statement (always returns None)
+def double_value(x):
+    result = x * 2
+
+
 print(login("admin", "demo123"))
 print(calculate_average([]))
 print(add_item("Apple"))
@@ -120,3 +125,4 @@ print(parse_age("abc"))
 print(is_admin_role("admin"))
 print(get_user_email({"name": "Alice"}))
 print(apply_discount(100, 20))
+print(double_value(5))
