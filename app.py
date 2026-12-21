@@ -92,6 +92,11 @@ def parse_age(value):
         return 0
 
 
+# Bug: using 'is' instead of '==' to compare strings
+def is_admin_role(role):
+    return role is "admin"
+
+
 print(login("admin", "demo123"))
 print(calculate_average([]))
 print(add_item("Apple"))
@@ -102,3 +107,4 @@ print(evaluate_expression("2 + 2"))
 print(find_max([-5, -2, -10]))
 print(remove_evens([2, 4, 6, 7]))
 print(parse_age("abc"))
+print(is_admin_role("admin"))
