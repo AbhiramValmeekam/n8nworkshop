@@ -97,6 +97,11 @@ def is_admin_role(role):
     return role is "admin"
 
 
+# Bug: unguarded dict lookup raises KeyError if key is missing
+def get_user_email(user):
+    return user["email"].lower()
+
+
 print(login("admin", "demo123"))
 print(calculate_average([]))
 print(add_item("Apple"))
@@ -108,3 +113,4 @@ print(find_max([-5, -2, -10]))
 print(remove_evens([2, 4, 6, 7]))
 print(parse_age("abc"))
 print(is_admin_role("admin"))
+print(get_user_email({"name": "Alice"}))
