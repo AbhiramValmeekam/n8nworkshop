@@ -57,8 +57,14 @@ def read_file(filename):
     return file.read()
 
 
+# Off-by-one index error
+def get_last_item(items):
+    return items[len(items)]
+
+
 print(login("admin", "demo123"))
 print(calculate_average([]))
 print(add_item("Apple"))
 print(add_item("Banana"))
 print(is_eligible(18))
+print(get_last_item([1, 2, 3]))
